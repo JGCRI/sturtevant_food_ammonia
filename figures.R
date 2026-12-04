@@ -3020,6 +3020,52 @@ if (FIGS_SAVE) {
 # Key insight:
 #   Most regions cluster in low CV area → food demand remains stable across scenarios despite price variations (your main finding). Outliers show which regions deviate from this pattern.
 
+# 12/3/2026 GPK for review, compile some information about the upstream inputs to NH3ship scenarios
+additionalH2prod <- hydrogen_prod_tech_2050 %>%
+  filter(grepl("elec_NH3_locost", scenario)) %>%
+  spread(key = scenario, value = value) %>%
+  mutate(additionalH2 = elec_NH3_locost_NH3ship - elec_NH3_locost)
+print(sum(additionalH2prod$additionalH2))
+
+# Within each region by technology, to get the upstream inputs
+# Read in the electricity intensities of hydrogen production, and the renewable capacity factors
+L223.StubTechCapFactor_elec <- read_csv("data/L223.StubTechCapFactor_elec.csv") %>%
+  filter(stub.technology %in% c("PV", "wind"))
+L225.GlobalTechCoef_h2 <- read_csv("data/L225.GlobalTechCoef_h2.csv") %>%
+  filter(minicam.energy.input %in% c("global solar resource", "onshore wind resource", "nuclearFuelGenIII"))
+hydrogen_prod_tech_region <- getQuery(food_ammonia_proj, "hydrogen production by tech") %>%
+  filter(year == 2050, grepl("elec_NH3_locost", scenario)) %>%
+  left_join(L225.GlobalTechCoef_h2, by = c("sector" = "sector.name", "subsector" = "subsector.name", "technology", "year")) %>%
+  mutate(coefficient = if_else(subsector == "nuclear", 1.36, coefficient)) %>%
+  mutate(elec_input = value * coefficient)
+
+# The additional electricity to produce the additional hydrogen, in TWh
+additional_elec_input <- group_by(hydrogen_prod_tech_region, scenario, subsector) %>%
+  summarise(elec_input_twh = sum(elec_input) / 0.0036, .groups = "drop") %>%
+  spread(key = scenario, value = elec_input_twh) %>%
+  mutate(additionalelec = elec_NH3_locost_NH3ship - elec_NH3_locost)
+print(sum(additional_elec_input$additionalelec))
+
+# Renewable electricity input in H2A-Lite, considering curtailment which is not in this model version
+# Just calculate these as a more realistic figure; doesn't need to be reported. the values in the model\
+# could be a proxy for grid-connected (not islanded) facilities
+kwh_per_kgh2 <- 52.111
+scenario_kwh_per_kgh2 <- sum((additional_elec_input$additionalelec) / sum(additionalH2prod$additionalH2))
+print(sum(additional_elec_input$additionalelec) * kwh_per_kgh2 / scenario_kwh_per_kgh2)
+
+# Calculate capacity
+additional_elec_capacities <- hydrogen_prod_tech_region %>%
+  select(scenario, region, subsector, year, elec_input) %>%
+  left_join(select(L223.StubTechCapFactor_elec, region, subsector, year, capacity.factor),
+            by = c("region", "subsector", "year")) %>%
+  replace_na(list(capacity.factor = 0.9)) %>%
+  mutate(GW = elec_input * 1000 / (8766 * 0.0036 * capacity.factor)) %>%
+  group_by(scenario, subsector, year) %>%
+  summarise(GW = sum(GW), .groups = "drop") %>%
+  spread(key = scenario, value = GW) %>%
+  mutate(additionalGW = elec_NH3_locost_NH3ship - elec_NH3_locost,
+         additional_H2_GW = if_else(subsector == "nuclear", additionalGW, additionalGW * 0.6))
+print(sum(additional_elec_capacities$additional_H2_GW))
 
 # ============================================================================#
 

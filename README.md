@@ -1,6 +1,6 @@
-[![DOI](https://zenodo.org/XYZ.svg)](https://doi.org/XYZ)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18432623.svg)](https://doi.org/10.5281/zenodo.18432623)
 
-# sturtevant-etal_202X_Journal
+# sturtevant-etal_2027_CellReportSustainability
 
 **Global Food Security Impacts of Ammonia Market Shocks**
 

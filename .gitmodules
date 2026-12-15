@@ -1,4 +1,4 @@
 [submodule "model/gcam-core"]
 	path = model/gcam-core
-	url = https://github.com/pkyle/gcam-core.git
+	url = https://github.com/jpstur470/gcam-core.git
 	branch = gpk/paper/agu2024

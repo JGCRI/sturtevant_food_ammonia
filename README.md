@@ -27,7 +27,7 @@ The folder structure and scripts used in this analysis are described below. Each
 | Folders | Description |
 |----|----|
 | [`data/`](/data/) | Input data files used in the analysis. See [data readme](data/README.md) for more details |
-| [`model/`](/model/) | GCAM model used in the analysis. Should be cloned from the [GCAM repository](https://github.com/pkyle/gcam-core). See [model](#model) for the version details and [model readme](model/README.md) for more information on the model setup |
+| [`model/`](/model/) | GCAM model used in the analysis. Should be cloned from the [GCAM repository](https://github.com/jpstur470/gcam-core). See [model](#model) for the version details and [model readme](model/README.md) for more information on the model setup |
 | [`figures/`](/figures/) | Figures from analysis scripts in the repo. See [figures readme](figures/README.md) for more details |
 
 The main scripts and files used in the analysis are:
@@ -47,7 +47,7 @@ For first-time users of GCAM, follow the guidance on [GCAM wiki](http://jgcri.gi
 
 | Model | Version | Repository Link | DOI |
 |----|----|----|----|
-| GCAM | v7.2 | https://github.com/pkyle/gcam-core (branch: `gpk/paper/agu2024`) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.11481167.svg)](https://doi.org/10.5281/zenodo.11481167)  |
+| GCAM | v7.2 | https://github.com/jpstur470/gcam-core (branch: `gpk/paper/agu2024`) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.11481167.svg)](https://doi.org/10.5281/zenodo.11481167)  |
 | R | 4.5.1 | <https://cran.r-project.org/> | - |
 
 ### Steps

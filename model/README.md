@@ -7,7 +7,7 @@ Instead, users should run the following command from the root directory of this 
 git submodule update --init model/gcam-core
 ```
 
-If you just want to check out the model files, you can view `gpk/paper/agu2024` branch of the GCAM repository here: https://github.com/pkyle/gcam-core/tree/gpk/paper/agu2024
+If you just want to check out the model files, you can view `gpk/paper/agu2024` branch of the GCAM repository here: https://github.com/jpstur470/gcam-core/tree/gpk/paper/agu2024
 
 For more information on setting up and using GCAM, please refer to the [GCAM wiki](http://jgcri.github.io/gcam-doc/toc.html).
 

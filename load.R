@@ -58,7 +58,11 @@ library(cowplot)
 
 # paths ----
 DATA_DIR <- "data/"
+FIGS_SAVE_ALL <- T  # set to TRUE to save figures to FIGS_DIR
 FIGS_DIR <- "figures/v4/" # change the subfolder here if desired
+
+FIGS_SAVE_PUBLISH <- T
+FIGS_DIR_PUBLISH <- "figures/"
 
 # create figs dir if it doesn't exist
 if (!dir.exists(FIGS_DIR)) {

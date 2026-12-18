@@ -26,7 +26,7 @@ ANALYSIS_REGIONS <- c("Africa_Southern", "Brazil", "China", "India", "USA", "Ind
 
 # plot vars ----
 # TODO: rename refined liquids to petroleum
-FIGS_SAVE <- TRUE  # set to TRUE to save figures to FIGS_DIR
+
 scenario_levels <- c("Year 2020", "elec_NH3_hicost", "elec_NH3_locost", "NGCCS_NH3",
                      "elec_NH3_hicost_NH3ship", "elec_NH3_locost_NH3ship", "NGCCS_NH3_NH3ship")
 
@@ -152,7 +152,7 @@ ggplot(fuel_consumption_plot,
   theme(axis.text.x = element_text(angle = 90))
 # result is how much fuel is required for different energy technologies producing hydrogen
 
-# if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "fig1fuel_consumption.png"), height = 6, width = 8, units = "in")}
+# if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "fig1fuel_consumption.png"), height = 6, width = 8, units = "in")}
 
 # alt plot with blue and green ammonia
 alt_Fuel_Consumption_plot <- fuel_consumption_plot %>%
@@ -167,7 +167,7 @@ ggplot(alt_Fuel_Consumption_plot,
   scale_fill_manual(values = alt_fuel_colors) +
   theme(axis.text.x = element_text(angle = 90))
 
-# if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "fig1_alt_2050_Mt.png"), height = 6, width = 8, units = "in")}
+# if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "fig1_alt_2050_Mt.png"), height = 6, width = 8, units = "in")}
 
 Fuel_Consumption_complete <- fuel_consumption %>%
   complete(nesting(scenario,Fuel), year = ANALYSIS_YEARS, fill = list(Mtyr = 0, EJyr = 0)) %>%
@@ -185,7 +185,7 @@ ggplot(Fuel_Consumption_complete,
   scale_color_manual(values = alt_fuel_colors) +
   theme(axis.text.x = element_text(angle = 90), legend.position = "bottom")
 
-# if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "fig1_alt_allyr_Mt.png"), height = 6, width = 8, units = "in")}
+# if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "fig1_alt_allyr_Mt.png"), height = 6, width = 8, units = "in")}
 
 # EJ in energy terms
 ggplot(Fuel_Consumption_complete,
@@ -200,7 +200,7 @@ ggplot(Fuel_Consumption_complete,
   scale_color_manual(values = alt_fuel_colors) +
   theme(axis.text.x = element_text(angle = 90), legend.position = "bottom")
 
-# if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "fig1_alt_allyr_EJ.png"), height = 6, width = 8, units = "in")}
+# if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "fig1_alt_allyr_EJ.png"), height = 6, width = 8, units = "in")}
 
 ## combined fuels and energy ----
 
@@ -253,7 +253,7 @@ fig1 <- ggplot(Fuel_Consumption_complete, aes(x = year)) +
         )
 fig1
 
-if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "fig1_fuel_energy.png"), height = 4, width = 6, units = "in")}
+if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "fig1_fuel_energy.png"), height = 4, width = 6, units = "in")}
 
 # calculate the amount of fuel consumed
 subset_data_pet <- fuel_consumption %>% filter(scenario == "elec_NH3_locost")
@@ -306,7 +306,7 @@ ggplot(h2_prices) +
   theme(legend.position = "bottom", axis.text.x = element_text(angle = 90)) +
   scale_color_manual(values = scenario_colors_J)
 
-if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "fig2_h2_prices_allregions.png"), height = 9, width = 16, units = "in")}
+if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "fig2_h2_prices_allregions.png"), height = 9, width = 16, units = "in")}
 
 # only min, max and USA region
 ggplot(h2_prices %>% filter(region %in% c("Indonesia", "USA", "South Africa")) %>%
@@ -343,7 +343,7 @@ fig2 <- ggplot(h2_prices %>% filter(region == "USA")) +
 
 fig2
 
-if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "fig2_h2_prices_usa.png"), height = 4, width = 6, units = "in")}
+if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "fig2_h2_prices_usa.png"), height = 4, width = 6, units = "in")}
 
 
 ###############################################################################%
@@ -404,7 +404,7 @@ hydrogen_prod_tech <- getQuery(food_ammonia_proj, "hydrogen production by tech")
   plot_layout(guides = "collect") &
   theme(legend.position = "bottom")
 
-if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "fig2_hydrogen_prod_master.png"), height = 5, width = 7, units = "in")}
+if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "fig2_hydrogen_prod_master.png"), height = 5, width = 7, units = "in")}
 
 # one scenario: make sure that the elec_NH3 scenarios have only green hydrogen
 hydrogen_prod_tech_onescen <- hydrogen_prod_tech %>%
@@ -418,7 +418,7 @@ ggplot(hydrogen_prod_tech_onescen, aes(x = year, y = value, fill = subsector)) +
   scale_fill_manual(values = hydrogen_colors)+
   scale_x_continuous(breaks = seq(min(hydrogen_prod_tech$year), max(hydrogen_prod_tech$year), by = 5))
 
-# if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "hydrogen_sources_elec_NH3_hicost_NH3ship.png"), height = 5, width = 7, units = "in")}
+# if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "hydrogen_sources_elec_NH3_hicost_NH3ship.png"), height = 5, width = 7, units = "in")}
 
 
 ## H2 prod 2050 ----
@@ -464,7 +464,7 @@ fig3 <- ggplot(h2prod_plot, aes(x = scenario, y = value, fill = subsector)) +
 
 fig3
 
-if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "fig3_hydrogen_prod_2050.png"), height = 5, width = 7, units = "in")}
+if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "fig3_hydrogen_prod_2050.png"), height = 5, width = 7, units = "in")}
 
 {# unfinished code
 
@@ -544,8 +544,8 @@ fig1_combo <- (fig1 |
 
 fig1_combo
 
-if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "fig1_combo.png"), height = 8, width = 12, units = "in")}
-if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "fig1_combo.pdf"), height = 8, width = 12, units = "in")}
+if (FIGS_SAVE_PUBLISH) {ggsave(paste0(FIGS_DIR_PUBLISH, "fig1.png"), height = 8, width = 12, units = "in")}
+if (FIGS_SAVE_PUBLISH) {ggsave(paste0(FIGS_DIR_PUBLISH, "fig1.pdf"), height = 8, width = 12, units = "in")}
 
 
 
@@ -573,7 +573,7 @@ ggplot(ammonia_prod_tech, aes(x = year, y = value, fill = technology)) +
   labs(x = "", y = "Ammonia Production (Mt NH3)", fill = "NH3 Technology") +
   mytheme # + theme(legend.position = c(0.1, 0.85))
   )/(
-# if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "fig4_ammonia_prod_tech_vals.png"), height = 6, width = 8, units = "in")}
+# if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "fig4_ammonia_prod_tech_vals.png"), height = 6, width = 8, units = "in")}
 # fill to 100%
 ggplot(ammonia_prod_tech, aes(x = year, y = value, fill = technology)) +
   geom_bar(stat = "identity", position = "fill") +
@@ -586,7 +586,7 @@ ggplot(ammonia_prod_tech, aes(x = year, y = value, fill = technology)) +
   plot_layout(guides = "collect") &
   theme(legend.position = "bottom")
 
-# if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "fig4_ammonia_prod_tech_fracs.png"), height = 6, width = 8, units = "in")}
+# if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "fig4_ammonia_prod_tech_fracs.png"), height = 6, width = 8, units = "in")}
 
 # add percentages on the bar plot
 ammonia_prod_tech_plot <- ammonia_prod_tech %>%
@@ -618,7 +618,7 @@ fig4a_redo <- ggplot(ammonia_prod_tech_plot) +
   mytheme +
   theme(axis.title.y = element_text(face = "bold"),
         legend.position = c(0.085, 0.88),
-        legend.box.background = element_rect(colour = "gray40", size = 0.1),
+        # legend.box.background = element_rect(colour = "gray90", size = 0.1),
         legend.spacing = unit(0.001, "cm"),
         legend.key.height = unit(0.4, "cm"))
 
@@ -735,7 +735,7 @@ fig4b <- ggplot(Nfert_prices %>% filter(region %in% ANALYSIS_REGIONS)) +
 
 fig4b
 
-# if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "fig4_Nfert_prices.png"), height = 5, width = 8, units = "in")}
+# if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "fig4_Nfert_prices.png"), height = 5, width = 8, units = "in")}
 
 # alternative metric: Price volatility (coefficient of variation) across scenarios
 Nfert_price_volatility <- Nfert_prices %>%
@@ -764,7 +764,7 @@ ggplot(Nfert_prices %>%
   theme(axis.text.x = element_text(angle = 45, hjust = 1),
         legend.position = "right")
 
-# if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "fig4_Nfert_price_volatility_heatmap.png"), height = 6, width = 10, units = "in")}
+# if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "fig4_Nfert_price_volatility_heatmap.png"), height = 6, width = 10, units = "in")}
 
 # variant: Price changes over time and across regions (not by NH3ship scenarios)
 # calculate price trajectories by region and scenario base (without NH3ship suffix)
@@ -793,7 +793,7 @@ ggplot(Nfert_prices_variant %>%
         plot.subtitle = element_text(hjust = 0.5),
         strip.text = element_text(size = 10))
 
-if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "fig4_Nfert_price_temporal_variant.png"), height = 6, width = 10, units = "in")}
+if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "fig4_Nfert_price_temporal_variant.png"), height = 6, width = 10, units = "in")}
 
 ### all regions ----
 ggplot(Nfert_prices) +
@@ -822,7 +822,7 @@ ggplot(Nfert_prices) +
   theme(legend.position = "bottom", axis.text.x = element_text(angle = 90)) +
   scale_color_manual(values = scenario_colors_J1)
 
-# if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "fig4_Nfert_prices_allregions.png"), height = 9, width = 16, units = "in")}
+# if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "fig4_Nfert_prices_allregions.png"), height = 9, width = 16, units = "in")}
 
 
 # India has the lowest prices, Indonesia has the highest price so plotting those
@@ -874,11 +874,11 @@ fig2_combo <- (
 
 fig2_combo
 
-if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "fig2_combo.png"), height = 6, width = 12, units = "in")}
-if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "fig2_combo.pdf"), height = 6, width = 12, units = "in")}
+if (FIGS_SAVE_PUBLISH) {ggsave(paste0(FIGS_DIR_PUBLISH, "fig2.png"), height = 6, width = 12, units = "in")}
+if (FIGS_SAVE_PUBLISH) {ggsave(paste0(FIGS_DIR_PUBLISH, "fig2.pdf"), height = 6, width = 12, units = "in")}
 
 ### Original code from Hassan
-fig2_combo <- (
+fig2_combo_ <- (
                  ((fig4a + geom_text(data = ammonia_totals,
                                      aes(x = year, y = 1.05, label = paste0(round(total, 0), "Mt")),
                                      color = "gray50", size = 2, show.legend = FALSE, fontface = "bold") +
@@ -898,10 +898,10 @@ fig2_combo <- (
         legend.text = element_text(size = 8),
         axis.title.y = element_text(face = "bold"))
 
-fig2_combo
+fig2_combo_
 
-if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "fig2_combo.png"), height = 7, width = 14, units = "in")}
-if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "fig2_combo.pdf"), height = 7, width = 14, units = "in")}
+if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "fig2_combo.png"), height = 7, width = 14, units = "in")}
+if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "fig2_combo.pdf"), height = 7, width = 14, units = "in")}
 
 ### NH3 maps ----
 # global map of 2050 showing price increase of ammonia fertilizer relative to 2020 due to technology switching and due to ammonia shipping fuel demand
@@ -970,8 +970,8 @@ mapx <- rmap::map(data = N_price_impact,
 )
 
 
-# if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "rel_fert_price_change.png"), height = 8, width = 8, units = "in")}
-# if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "rel_fert_price_change.pdf"), height = 8, width = 8, units = "in")}
+# if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "rel_fert_price_change.png"), height = 8, width = 8, units = "in")}
+# if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "rel_fert_price_change.pdf"), height = 8, width = 8, units = "in")}
 
 
 ###############################################################################%
@@ -1002,7 +1002,7 @@ ggplot(ag_prices_index) +
   mytheme +
   theme(axis.text.x = element_text(angle = 90))
 
-if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "ag_price_indices_allregions.png"), height = 19, width = 32, units = "in")}
+if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "ag_price_indices_allregions.png"), height = 19, width = 32, units = "in")}
 
 
 # crop colors
@@ -1326,7 +1326,7 @@ ggplot(Nfert_prices %>% filter(region %in% ANALYSIS_REGIONS)) +
   theme(legend.position = "bottom", axis.text.x = element_text(angle = 90))
 
 
-# if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "price_index_wheat.png"), height = 6, width = 8, units = "in")}
+# if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "price_index_wheat.png"), height = 6, width = 8, units = "in")}
 
 
 #### Rice ----
@@ -1341,7 +1341,7 @@ ggplot(rice_price_index, aes(x = year, y = index, color = scenario, linetype = N
   mytheme +
   theme(axis.text.x = element_text(angle = 90))
 
-# if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "price_index_rice.png"), height = 8, width = 11, units = "in")}
+# if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "price_index_rice.png"), height = 8, width = 11, units = "in")}
 
 
 #### Corn ----
@@ -1355,7 +1355,7 @@ ggplot(corn_price_index, aes(x = year, y = index, color = scenario, linetype = N
   mytheme +
   theme(axis.text.x = element_text(angle = 90))
 
-# if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "price_index_corn.png"), height = 8, width = 11, units = "in")}
+# if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "price_index_corn.png"), height = 8, width = 11, units = "in")}
 
 
 #### Soybean ----
@@ -1380,7 +1380,7 @@ fig_soybean_price_index <- ggplot(soybean_price_index %>% filter(region %in% ANA
 
 fig_soybean_price_index
 
-# if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "price_index_soybean.png"), height = 6, width = 8, units = "in")}
+# if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "price_index_soybean.png"), height = 6, width = 8, units = "in")}
 
 
 #### Legumes ----
@@ -1396,7 +1396,7 @@ ggplot(legumes_price_index,
   mytheme +
   theme(axis.text.x = element_text(angle = 90))
 
-# if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "price_index_legumes.png"), height = 8, width = 11, units = "in")}
+# if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "price_index_legumes.png"), height = 8, width = 11, units = "in")}
 
 
 ## food commodity prices in $/t ----
@@ -1418,7 +1418,7 @@ ggplot(ag_prices) +
   mytheme +
   theme(axis.text.x = element_text(angle = 90))
 
-# if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "ag_price_allregions.png"), height = 19, width = 32, units = "in")}
+# if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "ag_price_allregions.png"), height = 19, width = 32, units = "in")}
 
 # plot ag prices all regions all crops: scenario region
 ggplot(ag_prices %>% filter(!grepl("NH3ship", scenario))) +
@@ -1442,7 +1442,7 @@ ggplot(wheat_prices, aes(x = year, y = cost, color = scenario, linetype = NH3shi
   theme(axis.text.x = element_text(angle = 90)) +
   scale_color_manual(values = scenario_colors_J1)
 
-# if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "wheat_prices.png"), height = 6, width = 8, units = "in")}
+# if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "wheat_prices.png"), height = 6, width = 8, units = "in")}
 
 ###############################################################################%
 
@@ -1525,7 +1525,7 @@ ggplot(food_demand_pcd_fut %>% filter(region %in% ANALYSIS_REGIONS),
   theme(axis.text.x = element_text(angle = 90, hjust = 0),
         legend.position = "right")
 
-# if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "food_demand.png"), height = 6, width = 8, units = "in")}
+# if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "food_demand.png"), height = 6, width = 8, units = "in")}
 
 food_demand_total <- food_demand %>%
   group_by(scenario, region, year) %>%
@@ -1589,7 +1589,7 @@ heat_fooddemandchange_pct <- ggplot(food_demand_changes, aes(x = region, y = sce
 
 heat_fooddemandchange_pct
 
-if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "fig3_food_demand_change_heatmap.png"), height = 6, width = 10, units = "in")}
+if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "fig3_food_demand_change_heatmap.png"), height = 6, width = 10, units = "in")}
 
 
 ## food demand per captia change ----
@@ -1647,10 +1647,10 @@ heat_fooddemandchange_pct_pcd <- ggplot(food_demand_changes_pcd, aes(x = region,
 
 heat_fooddemandchange_pct_pcd
 
-if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "fig3_food_demand_change_heatmap_pcd.png"), height = 6, width = 10, units = "in")}
+if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "fig3_food_demand_change_heatmap_pcd.png"), height = 6, width = 10, units = "in")}
 
 
-# True fig 3 food demand -----
+# fig 3 food demand -----
 fig3_combo <- (
   # (heat_fooddemandchange + theme(axis.text.x = element_text(angle = 45)) ) /
   # (heat_fooddemandchange_pct + theme(axis.text.x = element_text(angle = 45)) ) /
@@ -1680,8 +1680,8 @@ fig3_combo <- (
 
 fig3_combo
 
-if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "fig3_combo_pcd.png"), height = 19, width = 15, units = "in")}
-if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "fig3_combo_pcd.pdf"), height = 19, width = 15, units = "in")}
+if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "fig3_combo_pcd.png"), height = 19, width = 15, units = "in")}
+if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "fig3_combo_pcd.pdf"), height = 19, width = 15, units = "in")}
 
 
 
@@ -1716,7 +1716,7 @@ ggplot(macroregion_food_demand, aes(x = scenario, y = value, fill = scenario)) +
   scale_fill_manual(values = scenario_colors_unique) +
   labs(fill = "")
 
-if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "food_demand_allreg.png"), height = 6, width = 8, units = "in")}
+if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "food_demand_allreg.png"), height = 6, width = 8, units = "in")}
 
 # Plot the food demand results on a map
 world <- map_data("world")
@@ -1767,7 +1767,7 @@ ggplot(world, aes(long, lat, group = group)) +
   annotation_custom(g_eas, xmin = 100, xmax = 140, ymin = 20, ymax = 50) +
   annotation_custom(g_swa, xmin = 50, xmax = 90, ymin = 15, ymax = 45)
 
-if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "food_demand_map.png"), height = 6, width = 8, units = "in")}
+if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "food_demand_map.png"), height = 6, width = 8, units = "in")}
 
 
 
@@ -1800,7 +1800,7 @@ ggplot(ghg_shipping_plot,
   theme_bw() +
   theme(axis.text.x = element_text(angle = 90))
 
-if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "ghg_shipping.png"), height = 6, width = 8, units = "in")}
+if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "ghg_shipping.png"), height = 6, width = 8, units = "in")}
 # ggsave("figures/ghg_shipping.png", height = 6, width = 8, units = "in")
 
 
@@ -1898,7 +1898,7 @@ ggplot(total_food_demand_pcd, aes(x = year, y = value, color = scenario, linetyp
         legend.box = "vertical",
         legend.title = element_text(face = "bold"))
 
-if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "Scenario_Calories.png"), height = 6, width = 8, units = "in")}
+if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "Scenario_Calories.png"), height = 6, width = 8, units = "in")}
 
 ### Run wheat and soybean starting line 897 for query
 
@@ -1966,8 +1966,8 @@ fig3_combo <- (
 
 fig3_combo
 
-if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "fig3_combo_macro.png"), height = 19, width = 15, units = "in")}
-if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "fig3_combo_macro.pdf"), height = 19, width = 15, units = "in")}
+if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "fig3_combo_macro.png"), height = 19, width = 15, units = "in")}
+if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "fig3_combo_macro.pdf"), height = 19, width = 15, units = "in")}
 
 ### Jill addition 11/20/2025 map
 # Mapping food demand total kcal/person/day
@@ -2220,7 +2220,7 @@ map1 <-map + annotate("text",
            angle = 90, hjust = 0.5,
            size = 3, fontface = "bold")
 
-if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "Food_Demand_Map.png"), height = 6, width = 8, units = "in")}
+if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "Food_Demand_Map.png"), height = 6, width = 8, units = "in")}
 ####
 map_panel <- map1 + theme(
   plot.tag       = element_text(face = "bold", size = 14),
@@ -2289,7 +2289,7 @@ fig3_combo_map_ <-
   theme(plot.tag = element_text(face = "bold", size = 14))
 fig3_combo_map_
 
-if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "Figure3_adjustment.png"), height = 8, width = 11, units = "in")}
+if (FIGS_SAVE_ALL) {ggsave(paste0(FIGS_DIR, "Figure3_adjustment.png"), height = 8, width = 11, units = "in")}
 
 
 ####
@@ -2357,11 +2357,11 @@ comparison
 
 
 
-# ============================================================================#
+# ============================================================================%
 # Fig 3 - map + line + bubble + indices ----
 
 
-# ============================================================================#
+# ============================================================================%
 # DATA PREPARATION
 
 # Load world map (exclude Antarctica)
@@ -2415,7 +2415,7 @@ map_index <- world_map_fixed %>%
     ))
   )
 
-# ============================================================================#
+# ============================================================================%
 # FOOD DEMAND DATA
 
 food_demand <- getQuery(food_ammonia_proj, "food demand") %>%
@@ -2441,7 +2441,7 @@ macroregion_food_demand <- food_demand %>%
   ) %>%
   mutate(kcal_per_capita_day = value.pcal * CONV_PCAL_MCAL / value.pop / DAYS_PER_YEAR)
 
-# ============================================================================#
+# ============================================================================%
 # SCENARIO COLOR SCHEME
 
 scenario_colors_updated <- c(
@@ -2453,7 +2453,7 @@ scenario_colors_updated <- c(
   "NGCCS_NH3_NH3ship" = "#7fbf7b"
 )
 
-# ============================================================================#
+# ============================================================================%
 # FOOD SECURITY STRESS INDEX
 
 food_demand_2035 <- macroregion_food_demand %>%
@@ -2477,7 +2477,7 @@ stress_index <- food_demand_2035 %>%
     supply_demand_ratio = cv / avg_price_increase
   )
 
-# ============================================================================#
+# ============================================================================%
 # REGION COORDINATES FOR BAR CHARTS
 
 region_coords <- data.frame(
@@ -2490,7 +2490,7 @@ region_coords <- data.frame(
   bar_lat = c(25, -35, -20, 30, -50, 55, 5, 25, -15) # higher number move up
 )
 
-# ============================================================================#
+# ============================================================================%
 # BAR CHART DATA
 
 {
@@ -2548,7 +2548,7 @@ region_coords <- data.frame(
            label_text = paste0(Region, "\n(", round(avg_price_increase, 1), "% avg.Price ↑)"))
 
 
-  # ============================================================================#
+  # ============================================================================%
   # PANEL A: MAP
 
   price_colors <- c(
@@ -2650,7 +2650,7 @@ region_coords <- data.frame(
 
 map_panel
 
-# ============================================================================#
+# ============================================================================%
 # PANEL B: GLOBAL TIME SERIES
 
 global_food_demand <- macroregion_food_demand %>%
@@ -2686,7 +2686,7 @@ timeseries_panel <- ggplot(global_food_demand,
   ) +
   guides(color = guide_legend(nrow = 2, title.position = "top", title.hjust = 0.5))
 
-# ============================================================================#
+# ============================================================================%
 # PANEL C: BUBBLE CHART
 
 # Price increase vs. demand variability across scenarios
@@ -2792,7 +2792,7 @@ stress_panel <- ggplot(stress_index,
     plot.tag.position = c(0.02, 0.98)
   )
 
-# ============================================================================#
+# ============================================================================%
 # ARRANGE ALL PANELS
 # Custom labeller for region names
 region_labeller <- labeller(
@@ -2845,7 +2845,7 @@ soybean_panel_styled <- soybean_panel_styled +
   )
 
 
-### Figure 3 combination, Version 7 -----
+# True Figure 3 combination, Version 7 -----
 ### 0. UPDATE TIMESERIES PANEL (no legend + 45° x‑axis)
 
 timeseries_panel <- timeseries_panel +
@@ -2935,21 +2935,14 @@ bottom_panels <-
   plot_layout(heights = c(0.9, 1.1), widths = c(1, 1))
 
 ### 4. FINAL FIGURE
-final_figure_1 <-
+final_figure_3 <-
   map_panel / bottom_panels +
   plot_layout(heights = c(2, 3))
 
-final_figure_1
+final_figure_3
 
-if (FIGS_SAVE) {
-  ggsave(
-    paste0(FIGS_DIR, "Figure3_try.png"),
-    height = 14,
-    width  = 10,
-    units  = "in"
-  )
-}
-
+if (FIGS_SAVE_PUBLISH) {ggsave(paste0(FIGS_DIR_PUBLISH, "fig3.png"), height = 14, width = 10, units = "in")}
+if (FIGS_SAVE_PUBLISH) {ggsave(paste0(FIGS_DIR_PUBLISH, "fig3.pdf"), height = 14, width = 10, units = "in")}
 
 
 # Combine all bottom panels (4 panels in 2 rows)
@@ -2966,7 +2959,7 @@ if (FIGS_SAVE) {
 #print(final_figure_1)
 
 # Save
-#if (FIGS_SAVE) {
+#if (FIGS_SAVE_ALL) {
 #  ggsave(
 #    paste0(FIGS_DIR, "Food_Security_Map_Complete1.png"),
 #    plot = final_figure_1,
@@ -2982,10 +2975,10 @@ if (FIGS_SAVE) {
 #  cat("\n✓ Complete figure saved successfully!\n")
 #}
 
-# ============================================================================#
+# ============================================================================%
 # SAVE
 
-#if (FIGS_SAVE) {
+#if (FIGS_SAVE_ALL) {
 #  ggsave(
 #    paste0(FIGS_DIR, "Food_Security_Map_Final.png"),
 #    plot = final_figure,
@@ -3067,7 +3060,7 @@ additional_elec_capacities <- hydrogen_prod_tech_region %>%
          additional_H2_GW = if_else(subsector == "nuclear", additionalGW, additionalGW * 0.6))
 print(sum(additional_elec_capacities$additional_H2_GW))
 
-# ============================================================================#
+# ============================================================================%
 
 # Food basket average price ----
 # Average price of the full commodity basket (crops and animal products) consumed by
@@ -3120,7 +3113,8 @@ ggplot(food_basket_price_index %>% filter(region %in% ANALYSIS_REGIONS)) +
   mytheme +
   theme(legend.position = "bottom", axis.text.x = element_text(angle = 90))
 
-if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "SI_food_basket_price.png"), height = 6, width = 10, units = "in")}
+if (FIGS_SAVE_PUBLISH) {ggsave(paste0(FIGS_DIR_PUBLISH, "SI_food_basket_price.png"), height = 6, width = 10, units = "in")}
+# if (FIGS_SAVE_PUBLISH) {ggsave(paste0(FIGS_DIR_PUBLISH, "SI_food_basket_price.pdf"), height = 6, width = 10, units = "in")}
 
 # NH3 shipping effect on 2050 basket price (% change vs. same scenario without NH3 shipping)
 food_basket_ship_effect <- food_basket_price %>%
@@ -3133,7 +3127,7 @@ food_basket_ship_effect %>%
   group_by(base_scenario, method) %>%
   summarise(min = min(pct_diff), median = median(pct_diff), max = max(pct_diff), .groups = "drop")
 
-# ============================================================================#
+# ============================================================================%
 
 # Ammonia production regional shares
 # Define the regions to print
@@ -3164,7 +3158,8 @@ ggplot(ammonia_prod_total, aes(x = scenario, y = share, fill = scenario)) +
   ylab("Share") +
   theme(axis.text.x = element_blank())
 
-if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "SI_ammonia_prod_shares.png"), height = 6, width = 10, units = "in")}
+if (FIGS_SAVE_PUBLISH) {ggsave(paste0(FIGS_DIR_PUBLISH, "SI_ammonia_prod_shares.png"), height = 6, width = 10, units = "in")}
+# if (FIGS_SAVE_PUBLISH) {ggsave(paste0(FIGS_DIR_PUBLISH, "SI_ammonia_prod_shares.pdf"), height = 6, width = 10, units = "in")}
 
 # Supplemental figures on green/blue technology competition
 # n fert prices in 2030/2050
@@ -3197,7 +3192,8 @@ ggplot(SI_NFert_prices, aes(x = year, y = cost, fill = technology)) +
                                 "blue" = "blue",
                                 "green+blue" = "turquoise"))
 
-if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "SI_NFert_prices.png"), height = 6, width = 10, units = "in")}
+if (FIGS_SAVE_PUBLISH) {ggsave(paste0(FIGS_DIR_PUBLISH, "SI_NFert_prices.png"), height = 6, width = 10, units = "in")}
+# if (FIGS_SAVE_PUBLISH) {ggsave(paste0(FIGS_DIR_PUBLISH, "SI_NFert_prices.png"), height = 6, width = 10, units = "in")}
 
 # technology choice
 SI_greenblue_production <- getQuery(food_ammonia_proj, "ammonia production by tech") %>%
@@ -3218,7 +3214,7 @@ SI_greenblue_production_global <- SI_greenblue_production %>%
 SI_greenblue_production <- SI_greenblue_production %>%
   select(scenario, region, technology, year, value) %>%
   bind_rows(SI_greenblue_production_global)
-    
+
 ggplot(SI_greenblue_production) +
   geom_bar(aes(x = year, y = value, fill = technology), stat = "identity") +
   facet_wrap(~ region, nrow = 4, scales = "free_y", labeller = labeller(
@@ -3240,6 +3236,7 @@ ggplot(SI_greenblue_production) +
         axis.text.x = element_text(angle = 90),
         legend.position = "bottom")
 
-if (FIGS_SAVE) {ggsave(paste0(FIGS_DIR, "SI_greenblue_production.png"), height = 7, width = 10, units = "in")}
+if (FIGS_SAVE_PUBLISH) {ggsave(paste0(FIGS_DIR_PUBLISH, "SI_greenblue_production.png"), height = 7, width = 10, units = "in")}
+# if (FIGS_SAVE_PUBLISH) {ggsave(paste0(FIGS_DIR_PUBLISH, "SI_greenblue_production.pdf"), height = 7, width = 10, units = "in")}
 
 # END OF SCRIPT ----
